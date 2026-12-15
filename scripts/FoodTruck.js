@@ -1,22 +1,26 @@
-import { Sales } from "./Sales.js"
+import { Sales } from "./Sales.js";
+import { Entrees } from "./Entrees.js";
 
-export const FoodTruck = () => {
-    const salesHTML = Sales()
-
-    return `
+export const FoodTruck = async () => {
+  const entreesHTML = await Entrees();
+  const salesHTML = Sales();
+  return `
         <header class="header">
             <img src="./images/hummus.png" class="logo" />
             <h1 class="title">Laura Kathryn's House of Hummus</h1>
         </header>
 
-        <article>
+             <article class="choices">
+       ${entreesHTML}
+       </article>
+       <article>
             <button id="purchase">Purchase Combo</button>
         </article>
-
+        
         <article class="customerOrders">
             <h2>Monthly Sales</h2>
             ${salesHTML}
         </article>
 
-    `
-}
+    `;
+};
